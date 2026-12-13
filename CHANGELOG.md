@@ -10,6 +10,20 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- **Language of the device** setting: the sensors of the Google Health device
+  are now named in English, French, German or Spanish. It applies to a device
+  added after the change; rename the sensors of a device already added from
+  its page.
+
+### Changed
+
+- Troubleshooting: the documentation now gives the exact place to publish the
+  Google application (**Google Auth Platform → Audience → Publish app**), the
+  warning to pass, and the reconnection needed afterwards, so the connection no
+  longer expires every 7 days.
+
 ## [1.0.1] - 2026-11-12
 
 ### Added

@@ -10,6 +10,8 @@
 // not declare: Gladys stores them but never shows them (see src/google/oauth.js).
 // -----------------------------------------------------------------------------
 
+import { LANGUAGES } from './i18n.js';
+
 // Defaults: they MUST match the `default` values of the manifest
 // `config_schema` (test/manifest.test.js checks it).
 export const DEFAULT_CONFIG = {
@@ -23,6 +25,8 @@ export const DEFAULT_CONFIG = {
   // IANA time zone of the user ("Europe/Paris"): where a day starts and ends.
   // Empty: the time zone of the container (UTC unless TZ is set).
   timezone: '',
+  // Language of the feature names of the device (Gladys stores one name).
+  device_language: 'en',
 };
 
 // Bounds of the manifest fields, applied again here: the configuration can
@@ -53,6 +57,9 @@ function boundedNumber(value, key) {
 
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 
+const language = (value) =>
+  LANGUAGES.includes(text(value)) ? text(value) : DEFAULT_CONFIG.device_language;
+
 /**
  * Merge the stored configuration with the defaults.
  * @param {Record<string, unknown>} raw configuration returned by the SDK
@@ -65,6 +72,7 @@ export function normalizeConfig(raw = {}) {
     steps_goal: Math.round(boundedNumber(raw.steps_goal, 'steps_goal')),
     sleep_goal: boundedNumber(raw.sleep_goal, 'sleep_goal'),
     timezone: text(raw.timezone),
+    device_language: language(raw.device_language),
     access_token: text(raw.access_token),
     refresh_token: text(raw.refresh_token),
     token_expires_at: Number(raw.token_expires_at) || 0,
@@ -81,6 +89,7 @@ export const USER_KEYS = [
   'steps_goal',
   'sleep_goal',
   'timezone',
+  'device_language',
 ];
 
 /** The values that forget the linked account. */

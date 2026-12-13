@@ -74,6 +74,11 @@ Otros ajustes:
   de vez en cuando: un intervalo más corto rara vez trae datos más recientes.
 - **Zona horaria**: por ejemplo `Europe/Madrid`. Decide cuándo empieza «hoy».
   Si se deja vacía, el día sigue la hora UTC.
+- **Idioma del dispositivo**: el idioma de los nombres de los sensores (inglés
+  por defecto). Elíjalo **antes** de añadir el dispositivo: Gladys guarda los
+  nombres al añadirlo y nunca los renombra. Para un dispositivo ya añadido,
+  renombre los sensores desde la página del dispositivo; el historial y las
+  escenas siguen al sensor, no a su nombre.
 
 ## Lo que obtiene
 
@@ -143,10 +148,16 @@ sincronización de su reloj y en la siguiente lectura de la integración.
 - **«Acceso bloqueado» o error 403 `access_denied` en Google** — su dirección
   no está entre los **usuarios de prueba** de la pantalla de consentimiento.
 - **La conexión se pierde cada 7 días** — Google hace caducar el acceso de una
-  aplicación que sigue en **Prueba**. En la pantalla de consentimiento,
-  **publique** la aplicación (para uso propio no se pide verificación por
-  debajo de 100 usuarios; Google muestra un aviso de «aplicación no
-  verificada» que puede saltarse).
+  aplicación que sigue en **Prueba**. En la consola de Google Cloud, abra
+  **Google Auth Platform → Público** (no **Branding**) y pulse **Publicar
+  aplicación**: el estado pasa a **En producción**. Para uso propio no se pide
+  verificación por debajo de 100 usuarios. En la siguiente conexión Google
+  muestra «Google no ha verificado esta aplicación»: pulse **Configuración
+  avanzada** y luego **Ir a … (no seguro)**. Después, **vuelva a conectar la
+  cuenta una vez** desde la pestaña Configuración: un acceso obtenido en modo
+  Prueba caduca igualmente. No se pierde nada en Google, pero mientras la
+  cuenta está desconectada la integración no lee nada y el historial tiene un
+  hueco.
 - **«Esta cuenta de Google no tiene perfil de Google Health (Fitbit)»** — abra
   una vez la aplicación Fitbit con esta cuenta de Google.
 - **Algunos sensores quedan vacíos** — no se marcó algún permiso: desconecte,

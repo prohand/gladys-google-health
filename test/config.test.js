@@ -29,3 +29,9 @@ test('the client and the linked account are told apart', () => {
   assert.equal(isLinked(normalizeConfig({ ...client, refresh_token: 'r' })), true);
   assert.equal(isLinked(normalizeConfig({ refresh_token: 'r' })), false);
 });
+
+test('the device language is one of the four, English otherwise', () => {
+  assert.equal(normalizeConfig({ device_language: 'fr' }).device_language, 'fr');
+  assert.equal(normalizeConfig({ device_language: 'it' }).device_language, 'en');
+  assert.equal(normalizeConfig({ device_language: 3 }).device_language, 'en');
+});

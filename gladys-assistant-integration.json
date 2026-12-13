@@ -226,6 +226,62 @@
         "de": "z. B. Europe/Berlin",
         "es": "p. ej. Europe/Madrid"
       }
+    },
+    {
+      "key": "device_language",
+      "type": "select",
+      "required": false,
+      "default": "en",
+      "label": {
+        "en": "Language of the device",
+        "fr": "Langue de l'appareil",
+        "de": "Sprache des Geräts",
+        "es": "Idioma del dispositivo"
+      },
+      "description": {
+        "en": "Language of the sensor names. Applies to a device added afterwards: rename an existing one from its page.",
+        "fr": "Langue des noms des capteurs. Vaut pour un appareil ajouté ensuite : renommez un appareil existant depuis sa page.",
+        "de": "Sprache der Sensornamen. Gilt für ein danach hinzugefügtes Gerät: ein vorhandenes auf seiner Seite umbenennen.",
+        "es": "Idioma de los nombres de los sensores. Se aplica a un dispositivo añadido después: renombre uno existente desde su página."
+      },
+      "options": [
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
+      ]
     }
   ],
   "actions": [
