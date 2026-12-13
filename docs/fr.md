@@ -78,6 +78,11 @@ Autres réglages :
   court apporte rarement des données plus fraîches.
 - **Fuseau horaire** : par exemple `Europe/Paris`. Il décide quand commence
   « aujourd'hui ». Vide, la journée suit l'heure UTC.
+- **Langue de l'appareil** : la langue des noms des capteurs (anglais par
+  défaut). Choisissez-la **avant** d'ajouter l'appareil : Gladys enregistre les
+  noms à l'ajout de l'appareil et ne les renomme jamais. Pour un appareil déjà
+  ajouté, renommez les capteurs depuis la page de l'appareil ; l'historique et
+  les scènes suivent le capteur, pas son nom.
 
 ## Ce que vous obtenez
 
@@ -150,10 +155,16 @@ synchronisation de votre montre, et à la lecture suivante de l'intégration.
 - **« Accès bloqué » ou erreur 403 `access_denied` chez Google** — votre
   adresse n'est pas dans les **utilisateurs test** de l'écran de consentement.
 - **La connexion se perd tous les 7 jours** — Google fait expirer l'accès d'une
-  application laissée en **Test**. Sur l'écran de consentement, **publiez**
-  l'application (pour votre seul usage, aucune validation n'est demandée sous
-  100 utilisateurs ; Google affiche un avertissement « application non
-  validée » que vous pouvez passer).
+  application laissée en **Test**. Dans la console Google Cloud, ouvrez **Google
+  Auth Platform → Audience** (et non **Branding**) et cliquez sur **Publier
+  l'application** : l'état passe à **En production**. Pour votre seul usage,
+  aucune validation n'est demandée sous 100 utilisateurs. À la connexion
+  suivante, Google affiche « Google n'a pas validé cette application » :
+  cliquez sur **Paramètres avancés**, puis **Accéder à … (non sécurisé)**.
+  Ensuite, **reconnectez le compte une fois** depuis l'onglet Configuration :
+  un accès obtenu en mode Test expire quand même. Rien n'est perdu chez Google,
+  mais tant que le compte est déconnecté l'intégration ne lit rien, et
+  l'historique a un trou.
 - **« Ce compte Google n'a pas de profil Google Health (Fitbit) »** — ouvrez
   une fois l'application Fitbit avec ce compte Google.
 - **Certains capteurs restent vides** — une autorisation n'a pas été cochée :

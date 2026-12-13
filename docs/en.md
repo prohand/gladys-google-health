@@ -71,6 +71,11 @@ Other settings:
   time, so a shorter interval rarely brings fresher data.
 - **Time zone**: for instance `Europe/Paris`. It decides when "today" starts.
   Leave it empty and the day follows UTC.
+- **Language of the device**: the language of the sensor names (English by
+  default). Choose it **before** adding the device: Gladys stores the names when
+  the device is added and never renames them. For a device already added,
+  rename the sensors from the device page; the history and the scenes follow
+  the sensor, not its name.
 
 ## What you get
 
@@ -137,9 +142,15 @@ has synced, and at the next read of the integration.
 - **"Access blocked" or error 403 `access_denied` at Google** — your address is
   not in the **test users** of the consent screen.
 - **The connection is lost every 7 days** — Google expires the access of an
-  application left in **Testing**. On the consent screen, **publish** the
-  application (for your own use, no verification is needed below 100 users;
-  Google shows an "unverified app" warning you can pass).
+  application left in **Testing**. In the Google Cloud console, open **Google
+  Auth Platform → Audience** (not **Branding**) and press **Publish app**: the
+  status becomes **In production**. For your own use, no verification is
+  required under 100 users. At the next connection Google shows "Google hasn't
+  verified this app": press **Advanced**, then **Go to … (unsafe)**. Then
+  **connect the account again once** from the Configuration tab: an access
+  obtained while in Testing still expires. Nothing is lost at Google, but while
+  the account is disconnected the integration reads nothing, so the history has
+  a gap.
 - **"This Google account has no Google Health (Fitbit) profile"** — open the
   Fitbit app once with this Google account.
 - **Some sensors stay empty** — a permission was not ticked: disconnect, then

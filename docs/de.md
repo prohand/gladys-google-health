@@ -77,6 +77,11 @@ Weitere Einstellungen:
   Daten.
 - **Zeitzone**: zum Beispiel `Europe/Berlin`. Sie bestimmt, wann „heute“
   beginnt. Bleibt sie leer, folgt der Tag der UTC-Zeit.
+- **Sprache des Geräts**: die Sprache der Sensornamen (standardmäßig Englisch).
+  Wählen Sie sie **vor** dem Hinzufügen des Geräts: Gladys speichert die Namen
+  beim Hinzufügen und benennt sie nie um. Bei einem bereits hinzugefügten Gerät
+  benennen Sie die Sensoren auf der Geräteseite um; Verlauf und Szenen hängen am
+  Sensor, nicht an seinem Namen.
 
 ## Was Sie bekommen
 
@@ -147,10 +152,16 @@ Synchronisierung Ihrer Uhr und beim nächsten Abruf der Integration.
 - **„Zugriff blockiert“ oder Fehler 403 `access_denied` bei Google** — Ihre
   Adresse steht nicht bei den **Testnutzern** des Zustimmungsbildschirms.
 - **Die Verbindung geht alle 7 Tage verloren** — Google lässt den Zugriff einer
-  Anwendung im Status **Test** ablaufen. **Veröffentlichen** Sie die Anwendung
-  auf dem Zustimmungsbildschirm (für den Eigengebrauch ist unter 100 Nutzern
-  keine Überprüfung nötig; Google zeigt eine Warnung „nicht überprüfte App“,
-  die Sie übergehen können).
+  Anwendung im Status **Test** ablaufen. Öffnen Sie in der Google Cloud Console
+  **Google Auth Platform → Zielgruppe** (nicht **Branding**) und klicken Sie auf
+  **App veröffentlichen**: Der Status wird **In Produktion**. Für den
+  Eigengebrauch ist unter 100 Nutzern keine Überprüfung nötig. Bei der nächsten
+  Verbindung zeigt Google „Google hat diese App nicht überprüft“: klicken Sie
+  auf **Erweitert**, dann auf **Weiter zu … (unsicher)**. Verbinden Sie danach
+  das Konto **einmal neu** im Tab Konfiguration: ein im Testmodus erhaltener
+  Zugriff läuft trotzdem ab. Bei Google geht nichts verloren, aber solange das
+  Konto getrennt ist, liest die Integration nichts, und der Verlauf hat eine
+  Lücke.
 - **„Dieses Google-Konto hat kein Google-Health-Profil (Fitbit)“** — öffnen Sie
   die Fitbit-App einmal mit diesem Google-Konto.
 - **Einige Sensoren bleiben leer** — eine Berechtigung wurde nicht erteilt:

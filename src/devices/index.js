@@ -15,6 +15,7 @@ import {
   DEVICE_FEATURE_UNITS,
   DEVICE_TRANSPORTS,
 } from '@gladysassistant/integration-sdk';
+import { pick } from '../i18n.js';
 
 const DEVICE_TYPE = 'account';
 
@@ -25,11 +26,26 @@ const { INTEGER, DECIMAL } = DEVICE_FEATURE_TYPES.SENSOR;
 // `duration`, distances to `distance-sensor`. Units Gladys does not know (bpm,
 // kcal, kg) are written in the feature name. `key` is also the key of the
 // value in a snapshot (src/health/snapshot.js).
+//
+// Gladys stores a feature name as plain text, in one language: the names are
+// written in the four languages and the `device_language` setting picks one
+// when the device is published.
 export const FEATURES = [
-  { key: 'steps', name: 'Steps today', category: COUNTER_SENSOR, type: INTEGER, max: 200000 },
+  {
+    key: 'steps',
+    name: { en: 'Steps today', fr: "Pas aujourd'hui", de: 'Schritte heute', es: 'Pasos hoy' },
+    category: COUNTER_SENSOR,
+    type: INTEGER,
+    max: 200000,
+  },
   {
     key: 'distance',
-    name: 'Distance today',
+    name: {
+      en: 'Distance today',
+      fr: "Distance aujourd'hui",
+      de: 'Strecke heute',
+      es: 'Distancia hoy',
+    },
     category: DISTANCE_SENSOR,
     type: DECIMAL,
     unit: DEVICE_FEATURE_UNITS.KM,
@@ -37,22 +53,43 @@ export const FEATURES = [
   },
   {
     key: 'active_calories',
-    name: 'Active calories today (kcal)',
+    name: {
+      en: 'Active calories today (kcal)',
+      fr: "Calories actives aujourd'hui (kcal)",
+      de: 'Aktive Kalorien heute (kcal)',
+      es: 'Calorías activas hoy (kcal)',
+    },
     category: COUNTER_SENSOR,
     type: INTEGER,
     max: 20000,
   },
   {
     key: 'total_calories',
-    name: 'Total calories today (kcal)',
+    name: {
+      en: 'Total calories today (kcal)',
+      fr: "Calories totales aujourd'hui (kcal)",
+      de: 'Kalorien gesamt heute (kcal)',
+      es: 'Calorías totales hoy (kcal)',
+    },
     category: COUNTER_SENSOR,
     type: INTEGER,
     max: 30000,
   },
-  { key: 'floors', name: 'Floors today', category: COUNTER_SENSOR, type: INTEGER, max: 2000 },
+  {
+    key: 'floors',
+    name: { en: 'Floors today', fr: "Étages aujourd'hui", de: 'Stockwerke heute', es: 'Pisos hoy' },
+    category: COUNTER_SENSOR,
+    type: INTEGER,
+    max: 2000,
+  },
   {
     key: 'active_zone_minutes',
-    name: 'Active zone minutes today',
+    name: {
+      en: 'Active zone minutes today',
+      fr: "Minutes en zone active aujourd'hui",
+      de: 'Aktivzonenminuten heute',
+      es: 'Minutos en zona activa hoy',
+    },
     category: DURATION,
     type: DEVICE_FEATURE_TYPES.DURATION.INTEGER,
     unit: DEVICE_FEATURE_UNITS.MINUTES,
@@ -60,21 +97,36 @@ export const FEATURES = [
   },
   {
     key: 'heart_rate',
-    name: 'Heart rate (bpm)',
+    name: {
+      en: 'Heart rate (bpm)',
+      fr: 'Fréquence cardiaque (bpm)',
+      de: 'Herzfrequenz (bpm)',
+      es: 'Frecuencia cardíaca (lpm)',
+    },
     category: COUNTER_SENSOR,
     type: INTEGER,
     max: 250,
   },
   {
     key: 'resting_heart_rate',
-    name: 'Resting heart rate (bpm)',
+    name: {
+      en: 'Resting heart rate (bpm)',
+      fr: 'Fréquence cardiaque au repos (bpm)',
+      de: 'Ruheherzfrequenz (bpm)',
+      es: 'Frecuencia cardíaca en reposo (lpm)',
+    },
     category: COUNTER_SENSOR,
     type: INTEGER,
     max: 250,
   },
   {
     key: 'sleep_duration',
-    name: 'Sleep duration',
+    name: {
+      en: 'Sleep duration',
+      fr: 'Durée de sommeil',
+      de: 'Schlafdauer',
+      es: 'Duración del sueño',
+    },
     category: DURATION,
     type: DEVICE_FEATURE_TYPES.DURATION.INTEGER,
     unit: DEVICE_FEATURE_UNITS.MINUTES,
@@ -82,7 +134,7 @@ export const FEATURES = [
   },
   {
     key: 'sleep_deep',
-    name: 'Deep sleep',
+    name: { en: 'Deep sleep', fr: 'Sommeil profond', de: 'Tiefschlaf', es: 'Sueño profundo' },
     category: DURATION,
     type: DEVICE_FEATURE_TYPES.DURATION.INTEGER,
     unit: DEVICE_FEATURE_UNITS.MINUTES,
@@ -90,7 +142,7 @@ export const FEATURES = [
   },
   {
     key: 'sleep_rem',
-    name: 'REM sleep',
+    name: { en: 'REM sleep', fr: 'Sommeil paradoxal', de: 'REM-Schlaf', es: 'Sueño REM' },
     category: DURATION,
     type: DEVICE_FEATURE_TYPES.DURATION.INTEGER,
     unit: DEVICE_FEATURE_UNITS.MINUTES,
@@ -98,7 +150,7 @@ export const FEATURES = [
   },
   {
     key: 'sleep_light',
-    name: 'Light sleep',
+    name: { en: 'Light sleep', fr: 'Sommeil léger', de: 'Leichtschlaf', es: 'Sueño ligero' },
     category: DURATION,
     type: DEVICE_FEATURE_TYPES.DURATION.INTEGER,
     unit: DEVICE_FEATURE_UNITS.MINUTES,
@@ -106,16 +158,27 @@ export const FEATURES = [
   },
   {
     key: 'sleep_awake',
-    name: 'Time awake during sleep',
+    name: {
+      en: 'Time awake during sleep',
+      fr: 'Temps éveillé pendant le sommeil',
+      de: 'Wachzeit im Schlaf',
+      es: 'Tiempo despierto durante el sueño',
+    },
     category: DURATION,
     type: DEVICE_FEATURE_TYPES.DURATION.INTEGER,
     unit: DEVICE_FEATURE_UNITS.MINUTES,
     max: 1440,
   },
-  { key: 'weight', name: 'Weight (kg)', category: COUNTER_SENSOR, type: DECIMAL, max: 500 },
+  {
+    key: 'weight',
+    name: { en: 'Weight (kg)', fr: 'Poids (kg)', de: 'Gewicht (kg)', es: 'Peso (kg)' },
+    category: COUNTER_SENSOR,
+    type: DECIMAL,
+    max: 500,
+  },
   {
     key: 'body_fat',
-    name: 'Body fat',
+    name: { en: 'Body fat', fr: 'Masse grasse', de: 'Körperfett', es: 'Grasa corporal' },
     category: UNKNOWN,
     type: DEVICE_FEATURE_TYPES.UNKNOWN.UNKNOWN,
     unit: DEVICE_FEATURE_UNITS.PERCENT,
@@ -123,7 +186,12 @@ export const FEATURES = [
   },
   {
     key: 'oxygen_saturation',
-    name: 'Oxygen saturation (SpO2)',
+    name: {
+      en: 'Oxygen saturation (SpO2)',
+      fr: 'Saturation en oxygène (SpO2)',
+      de: 'Sauerstoffsättigung (SpO2)',
+      es: 'Saturación de oxígeno (SpO2)',
+    },
     category: UNKNOWN,
     type: DEVICE_FEATURE_TYPES.UNKNOWN.UNKNOWN,
     unit: DEVICE_FEATURE_UNITS.PERCENT,
@@ -131,7 +199,12 @@ export const FEATURES = [
   },
   {
     key: 'heart_rate_variability',
-    name: 'Heart rate variability',
+    name: {
+      en: 'Heart rate variability',
+      fr: 'Variabilité de la fréquence cardiaque',
+      de: 'Herzfrequenzvariabilität',
+      es: 'Variabilidad de la frecuencia cardíaca',
+    },
     category: DURATION,
     type: DEVICE_FEATURE_TYPES.DURATION.DECIMAL,
     unit: DEVICE_FEATURE_UNITS.MILLISECONDS,
@@ -139,7 +212,12 @@ export const FEATURES = [
   },
   {
     key: 'respiratory_rate',
-    name: 'Respiratory rate (breaths/min)',
+    name: {
+      en: 'Respiratory rate (breaths/min)',
+      fr: 'Fréquence respiratoire (resp./min)',
+      de: 'Atemfrequenz (Atemzüge/min)',
+      es: 'Frecuencia respiratoria (resp./min)',
+    },
     category: COUNTER_SENSOR,
     type: DECIMAL,
     max: 100,
@@ -153,8 +231,13 @@ export function accountIds(gladys, healthUserId) {
   return gladys.externalIds(DEVICE_TYPE, healthUserId);
 }
 
-/** The discovery payload of a linked account. */
-export function buildDevice(gladys, healthUserId) {
+/**
+ * The discovery payload of a linked account.
+ * @param {object} gladys SDK client
+ * @param {string} healthUserId
+ * @param {string} [language] language of the feature names (English otherwise)
+ */
+export function buildDevice(gladys, healthUserId, language = 'en') {
   const ids = accountIds(gladys, healthUserId);
   return {
     name: 'Google Health',
@@ -164,7 +247,7 @@ export function buildDevice(gladys, healthUserId) {
     // widgets and the scene triggers need the data too).
     should_poll: false,
     features: FEATURES.map((feature) => ({
-      name: feature.name,
+      name: pick(language, feature.name),
       external_id: ids.feature(feature.key),
       category: feature.category,
       type: feature.type,
@@ -179,8 +262,8 @@ export function buildDevice(gladys, healthUserId) {
 }
 
 /** The devices to publish: none until an account is linked. */
-export function buildDiscoveredDevices(gladys, healthUserId) {
-  return healthUserId ? [buildDevice(gladys, healthUserId)] : [];
+export function buildDiscoveredDevices(gladys, healthUserId, language = 'en') {
+  return healthUserId ? [buildDevice(gladys, healthUserId, language)] : [];
 }
 
 /**

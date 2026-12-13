@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
+import { LANGUAGES } from '../src/i18n.js';
 import {
   FEATURES,
   buildDevice,
@@ -53,6 +54,22 @@ test('Gladys accepts the device: known categories, types and units', async () =>
     assert.equal(feature.keep_history, true);
     assert.equal(feature.min, 0);
     assert.ok(feature.max > 0, feature.name);
+  }
+});
+
+test('every feature is named in the four languages', () => {
+  for (const feature of FEATURES) {
+    for (const language of LANGUAGES) {
+      assert.ok(feature.name[language]?.trim(), `${feature.key}: name.${language}`);
+    }
+  }
+  const gladys = createFakeGladys();
+  const names = (language) => buildDevice(gladys, USER, language).features.map((f) => f.name);
+  assert.equal(names()[0], 'Steps today', 'English by default');
+  assert.equal(names('de')[0], 'Schritte heute');
+  assert.deepEqual(names('it'), names('en'), 'an unknown language falls back to English');
+  for (const language of LANGUAGES) {
+    assert.equal(new Set(names(language)).size, FEATURES.length, `names unique in ${language}`);
   }
 });
 

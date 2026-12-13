@@ -298,6 +298,16 @@ test('changing a goal reads again; a token write coming back does not', async ()
   );
 });
 
+test('the device language renames the features of the next publication', async () => {
+  const { gladys } = await setup({ config: LINKED });
+  const names = () => gladys.fake.discoveredDevices[0].features.map((feature) => feature.name);
+  assert.equal(names()[0], 'Steps today');
+
+  await gladys.fake.configUpdated({ ...gladys.fake.config, device_language: 'fr' });
+  assert.equal(names()[0], "Pas aujourd'hui");
+  assert.ok(names().includes('Sommeil profond'));
+});
+
 test('changing the OAuth client unlinks the account', async () => {
   const { gladys, timers } = await setup({ config: LINKED });
   await gladys.fake.configUpdated({ ...gladys.fake.config, client_id: 'another-client' });

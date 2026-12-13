@@ -128,7 +128,9 @@ export function createApp(gladys, options = {}) {
   }
 
   function publishDevices() {
-    return gladys.publishDiscoveredDevices(buildDiscoveredDevices(gladys, config.health_user_id));
+    return gladys.publishDiscoveredDevices(
+      buildDiscoveredDevices(gladys, config.health_user_id, config.device_language),
+    );
   }
 
   async function publishStates() {
@@ -265,6 +267,10 @@ export function createApp(gladys, options = {}) {
       logger.info('The OAuth client changed: the Google account must be linked again');
       snapshot = null;
       await storeConfig(NO_TOKENS);
+      await quietly('publishDiscoveredDevices', publishDevices);
+    } else if (previous.device_language !== config.device_language) {
+      // The Discovery screen shows the names of the next publication. A device
+      // already created keeps its names: Gladys never renames its features.
       await quietly('publishDiscoveredDevices', publishDevices);
     }
     if (isLinked(config)) {
