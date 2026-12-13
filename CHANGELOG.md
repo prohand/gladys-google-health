@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - **Language of the device** setting: the sensors of the Google Health device
@@ -54,5 +56,6 @@ the notes of the version's GitHub Release.
 - `SECURITY.md`, `CLAUDE.md`, and the CI, Release, build and GitHub Release
   workflows.
 
-[Unreleased]: https://github.com/prohand/google-health/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/prohand/google-health/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/google-health/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/prohand/google-health/releases/tag/v1.0.1
