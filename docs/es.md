@@ -149,15 +149,24 @@ sincronización de su reloj y en la siguiente lectura de la integración.
   no está entre los **usuarios de prueba** de la pantalla de consentimiento.
 - **La conexión se pierde cada 7 días** — Google hace caducar el acceso de una
   aplicación que sigue en **Prueba**. En la consola de Google Cloud, abra
-  **Google Auth Platform → Público** (no **Branding**) y pulse **Publicar
-  aplicación**: el estado pasa a **En producción**. Para uso propio no se pide
-  verificación por debajo de 100 usuarios. En la siguiente conexión Google
+  **Google Auth Platform → Público** y pulse **Publicar aplicación**: el estado
+  pasa a **En producción**. Si el botón está en gris, rellene antes la página
+  **Branding** (página de inicio, enlace a la política de privacidad, dominio
+  autorizado), guarde y vuelva. Para uso propio no se pide verificación por
+  debajo de 100 usuarios: puede ignorar el aviso «Tu aplicación debe
+  verificarse». En la siguiente conexión Google
   muestra «Google no ha verificado esta aplicación»: pulse **Configuración
   avanzada** y luego **Ir a … (no seguro)**. Después, **vuelva a conectar la
   cuenta una vez** desde la pestaña Configuración: un acceso obtenido en modo
   Prueba caduca igualmente. No se pierde nada en Google, pero mientras la
   cuenta está desconectada la integración no lee nada y el historial tiene un
   hueco.
+- **Error 401 `deleted_client` en Google** — el cliente OAuth (o su proyecto)
+  se eliminó en la consola de Google Cloud. **Desconectar la cuenta de Google**
+  en Gladys nunca lo elimina. Restáurelo en **Google Auth Platform → Clientes**
+  (clientes eliminados, posible durante 30 días), o cree un cliente nuevo (paso
+  1, puntos 4 y 5, con el mismo URI de redirección), pegue el nuevo ID de
+  cliente y el nuevo secreto en la Configuración y vuelva a conectar la cuenta.
 - **«Esta cuenta de Google no tiene perfil de Google Health (Fitbit)»** — abra
   una vez la aplicación Fitbit con esta cuenta de Google.
 - **Algunos sensores quedan vacíos** — no se marcó algún permiso: desconecte,

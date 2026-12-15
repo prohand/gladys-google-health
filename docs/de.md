@@ -153,15 +153,26 @@ Synchronisierung Ihrer Uhr und beim nächsten Abruf der Integration.
   Adresse steht nicht bei den **Testnutzern** des Zustimmungsbildschirms.
 - **Die Verbindung geht alle 7 Tage verloren** — Google lässt den Zugriff einer
   Anwendung im Status **Test** ablaufen. Öffnen Sie in der Google Cloud Console
-  **Google Auth Platform → Zielgruppe** (nicht **Branding**) und klicken Sie auf
-  **App veröffentlichen**: Der Status wird **In Produktion**. Für den
-  Eigengebrauch ist unter 100 Nutzern keine Überprüfung nötig. Bei der nächsten
+  **Google Auth Platform → Zielgruppe** und klicken Sie auf **App
+  veröffentlichen**: Der Status wird **In Produktion**. Ist die Schaltfläche
+  ausgegraut, füllen Sie zuerst die Seite **Branding** aus (Startseite, Link zur
+  Datenschutzerklärung, autorisierte Domain), speichern Sie und kehren Sie
+  zurück. Für den Eigengebrauch ist unter 100 Nutzern keine Überprüfung nötig:
+  den Hinweis „Ihre App muss überprüft werden“ können Sie ignorieren. Bei der
+  nächsten
   Verbindung zeigt Google „Google hat diese App nicht überprüft“: klicken Sie
   auf **Erweitert**, dann auf **Weiter zu … (unsicher)**. Verbinden Sie danach
   das Konto **einmal neu** im Tab Konfiguration: ein im Testmodus erhaltener
   Zugriff läuft trotzdem ab. Bei Google geht nichts verloren, aber solange das
   Konto getrennt ist, liest die Integration nichts, und der Verlauf hat eine
   Lücke.
+- **Fehler 401 `deleted_client` bei Google** — der OAuth-Client (oder sein
+  Projekt) wurde in der Google Cloud Console gelöscht. **Google-Konto trennen**
+  in Gladys löscht ihn nie. Stellen Sie ihn unter **Google Auth Platform →
+  Clients** wieder her (gelöschte Clients, 30 Tage lang möglich), oder
+  erstellen Sie einen neuen Client (Schritt 1, Punkte 4 und 5, mit derselben
+  Weiterleitungs-URI), tragen Sie die neue Client-ID und das neue Secret in
+  der Konfiguration ein und verbinden Sie das Konto erneut.
 - **„Dieses Google-Konto hat kein Google-Health-Profil (Fitbit)“** — öffnen Sie
   die Fitbit-App einmal mit diesem Google-Konto.
 - **Einige Sensoren bleiben leer** — eine Berechtigung wurde nicht erteilt:

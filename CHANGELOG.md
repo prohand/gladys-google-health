@@ -10,6 +10,12 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Changed
+
+- Docs: the **Publish app** button stays greyed out until the **Branding** page
+  is filled in; the "needs verification" banner can be ignored for personal
+  use. New troubleshooting entry for Google's `401 deleted_client` error.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added
@@ -56,6 +62,6 @@ the notes of the version's GitHub Release.
 - `SECURITY.md`, `CLAUDE.md`, and the CI, Release, build and GitHub Release
   workflows.
 
-[Unreleased]: https://github.com/prohand/google-health/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/prohand/google-health/compare/v1.0.1...v1.1.0
-[1.0.1]: https://github.com/prohand/google-health/releases/tag/v1.0.1
+[Unreleased]: https://github.com/prohand/gladys-google-health/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-google-health/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/prohand/gladys-google-health/releases/tag/v1.0.1

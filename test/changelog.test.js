@@ -10,7 +10,10 @@ const changelog = await readFile(new URL('../CHANGELOG.md', import.meta.url), 'u
 
 test('the changelog keeps an Unreleased section for the Release workflow', () => {
   assert.match(changelog, /^## \[Unreleased\][ \t]*$/m);
-  assert.match(changelog, /^\[Unreleased\]: https:\/\/github\.com\/prohand\/google-health\//m);
+  assert.match(
+    changelog,
+    /^\[Unreleased\]: https:\/\/github\.com\/prohand\/gladys-google-health\//m,
+  );
 });
 
 test('a release moves the Unreleased changes under the version', () => {
@@ -23,7 +26,7 @@ test('a release moves the Unreleased changes under the version', () => {
     '',
     '- A thing.',
     '',
-    '[Unreleased]: https://github.com/prohand/google-health/commits/main',
+    '[Unreleased]: https://github.com/prohand/gladys-google-health/commits/main',
     '',
   ].join('\n');
   const rolled = rollChangelog(text, '1.1.0', '2026-03-04');

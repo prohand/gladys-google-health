@@ -156,15 +156,25 @@ synchronisation de votre montre, et à la lecture suivante de l'intégration.
   adresse n'est pas dans les **utilisateurs test** de l'écran de consentement.
 - **La connexion se perd tous les 7 jours** — Google fait expirer l'accès d'une
   application laissée en **Test**. Dans la console Google Cloud, ouvrez **Google
-  Auth Platform → Audience** (et non **Branding**) et cliquez sur **Publier
-  l'application** : l'état passe à **En production**. Pour votre seul usage,
-  aucune validation n'est demandée sous 100 utilisateurs. À la connexion
+  Auth Platform → Audience** et cliquez sur **Publier l'application** : l'état
+  passe à **En production**. Si le bouton est grisé, remplissez d'abord la page
+  **Branding** (page d'accueil, lien vers les règles de confidentialité,
+  domaine autorisé), enregistrez, puis revenez. Pour votre seul usage, aucune
+  validation n'est demandée sous 100 utilisateurs : le bandeau « Votre
+  application doit être validée » peut être ignoré. À la connexion
   suivante, Google affiche « Google n'a pas validé cette application » :
   cliquez sur **Paramètres avancés**, puis **Accéder à … (non sécurisé)**.
   Ensuite, **reconnectez le compte une fois** depuis l'onglet Configuration :
   un accès obtenu en mode Test expire quand même. Rien n'est perdu chez Google,
   mais tant que le compte est déconnecté l'intégration ne lit rien, et
   l'historique a un trou.
+- **Erreur 401 `deleted_client` chez Google** — le client OAuth (ou son
+  projet) a été supprimé dans la console Google Cloud. **Déconnecter le compte
+  Google** dans Gladys ne le supprime jamais. Restaurez-le dans **Google Auth
+  Platform → Clients** (clients supprimés, possible pendant 30 jours), ou créez
+  un nouveau client (étape 1, points 4 et 5, avec le même URI de redirection),
+  collez le nouvel ID client et le nouveau secret dans la Configuration, puis
+  reconnectez le compte.
 - **« Ce compte Google n'a pas de profil Google Health (Fitbit) »** — ouvrez
   une fois l'application Fitbit avec ce compte Google.
 - **Certains capteurs restent vides** — une autorisation n'a pas été cochée :

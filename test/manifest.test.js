@@ -116,10 +116,10 @@ test('the manifest version is the package version, and the image is tagged with 
   // The Release workflow writes all three: a mismatch means one was edited by
   // hand, and Gladys would offer a version whose image is another one.
   assert.equal(manifest.version, pkg.version);
-  assert.equal(manifest.docker_image, `ghcr.io/prohand/google-health:${manifest.version}`);
+  assert.equal(manifest.docker_image, `ghcr.io/prohand/gladys-google-health:${manifest.version}`);
   assert.match(
     manifest.cover_image,
-    /^https:\/\/raw\.githubusercontent\.com\/prohand\/google-health\//,
+    /^https:\/\/raw\.githubusercontent\.com\/prohand\/gladys-google-health\//,
   );
 });
 

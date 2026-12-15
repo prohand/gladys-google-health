@@ -16,7 +16,7 @@ Please do **not** open a public issue, pull request or forum post for a
 security problem.
 
 Report it privately through GitHub: open the **Security** tab of
-[prohand/google-health](https://github.com/prohand/google-health/security), then
+[prohand/gladys-google-health](https://github.com/prohand/gladys-google-health/security), then
 **Report a vulnerability**.
 
 Include, when you can:
