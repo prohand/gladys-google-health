@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-15
+
 ### Changed
 
 - Docs: the **Publish app** button stays greyed out until the **Branding** page
@@ -62,6 +64,7 @@ the notes of the version's GitHub Release.
 - `SECURITY.md`, `CLAUDE.md`, and the CI, Release, build and GitHub Release
   workflows.
 
-[Unreleased]: https://github.com/prohand/gladys-google-health/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-google-health/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/prohand/gladys-google-health/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/prohand/gladys-google-health/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/prohand/gladys-google-health/releases/tag/v1.0.1
