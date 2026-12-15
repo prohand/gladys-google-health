@@ -10,6 +10,12 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Changed
+
+- Docs: the **Publish app** button stays greyed out until the **Branding** page
+  is filled in; the "needs verification" banner can be ignored for personal
+  use. New troubleshooting entry for Google's `401 deleted_client` error.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added

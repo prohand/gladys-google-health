@@ -143,14 +143,22 @@ has synced, and at the next read of the integration.
   not in the **test users** of the consent screen.
 - **The connection is lost every 7 days** — Google expires the access of an
   application left in **Testing**. In the Google Cloud console, open **Google
-  Auth Platform → Audience** (not **Branding**) and press **Publish app**: the
-  status becomes **In production**. For your own use, no verification is
-  required under 100 users. At the next connection Google shows "Google hasn't
+  Auth Platform → Audience** and press **Publish app**: the status becomes
+  **In production**. If the button is greyed out, first fill in the **Branding**
+  page (home page, privacy policy link, authorized domain), save, and come
+  back. For your own use, no verification is required under 100 users: the
+  "Your app needs to be verified" banner can be ignored. At the next connection Google shows "Google hasn't
   verified this app": press **Advanced**, then **Go to … (unsafe)**. Then
   **connect the account again once** from the Configuration tab: an access
   obtained while in Testing still expires. Nothing is lost at Google, but while
   the account is disconnected the integration reads nothing, so the history has
   a gap.
+- **Error 401 `deleted_client` at Google** — the OAuth client (or its project)
+  was deleted in the Google Cloud console. **Disconnect the Google account** in
+  Gladys never deletes it. Restore it under **Google Auth Platform → Clients**
+  (deleted clients, possible for 30 days), or create a new client (step 1,
+  items 4 and 5, with the same redirect URI), paste the new client ID and
+  secret in the Configuration, then connect the account again.
 - **"This Google account has no Google Health (Fitbit) profile"** — open the
   Fitbit app once with this Google account.
 - **Some sensors stay empty** — a permission was not ticked: disconnect, then
