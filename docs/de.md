@@ -104,8 +104,30 @@ Ein Gerät **Google Health** mit diesen Sensoren:
 | Atemfrequenz                           | pro Min. |
 
 Ein Sensor bleibt leer, wenn Ihre Geräte ihn nicht messen. Die Tageszähler
-beginnen um Mitternacht in Ihrer Zeitzone wieder bei null. Die Sensornamen sind
-in Gladys englisch; Sie können sie umbenennen.
+beginnen um Mitternacht in Ihrer Zeitzone wieder bei null. Die Sensornamen folgen
+der **Sprache des Geräts**; Sie können sie umbenennen.
+
+#### Die Beschriftungen im Bildschirm Erkennung
+
+Vor dem Hinzufügen des Geräts zeigt der Reiter **Erkennung** eine Beschriftung
+pro Sensor. Die Beschriftung ist der
+**Typ**, den Gladys dem Sensor gibt, nicht sein Name. Gladys hat noch keine
+Gesundheitskategorie, daher nimmt jeder Messwert den nächstliegenden Typ (der
+Wortlaut hängt von der Sprache von Gladys ab):
+
+| Beschriftung        | Sensoren                                                                  |
+| ------------------- | ------------------------------------------------------------------------- |
+| Zähler (Ganzzahl)   | Schritte, aktive Kalorien, Gesamtkalorien, Etagen, Herzfrequenz, Ruhepuls |
+| Distanz             | Distanz                                                                   |
+| Dauer (Ganzzahl)    | Aktivzonenminuten, Schlaf: Dauer, tief, REM, leicht, wach                 |
+| Leere Beschriftung  | Gewicht, Atemfrequenz                                                     |
+| Unbekannt           | Körperfett, Sauerstoffsättigung (SpO2)                                    |
+| Dauer (Dezimalzahl) | Herzfrequenzvariabilität                                                  |
+
+„Unbekannt“ und die leeren Beschriftungen betreffen nur die Anzeige: Gladys hat
+keine Beschriftung für einen Prozentwert oder einen Dezimalzähler. Die Werte
+werden trotzdem gespeichert. Nach dem Hinzufügen zeigt die Seite des Geräts die
+Namen der Sensoren.
 
 ### Dashboard-Widgets
 

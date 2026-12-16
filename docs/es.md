@@ -102,7 +102,29 @@ Un dispositivo **Google Health** con estos sensores:
 
 Un sensor queda vacío si sus dispositivos no lo miden. Los contadores «de hoy»
 vuelven a cero a medianoche en su zona horaria. Los nombres de los sensores
-están en inglés en Gladys; puede cambiarlos.
+siguen el **Idioma del dispositivo**; puede cambiarlos.
+
+#### Las etiquetas de la pantalla Descubrimiento
+
+Antes de añadir el dispositivo, la pestaña **Descubrimiento** muestra una
+etiqueta por sensor. La etiqueta es el
+**tipo** que Gladys da al sensor, no su nombre. Gladys aún no tiene categoría
+de salud, así que cada medida toma el tipo más cercano (el texto depende del
+idioma de Gladys):
+
+| Etiqueta           | Sensores                                                                         |
+| ------------------ | -------------------------------------------------------------------------------- |
+| Contador (entero)  | Pasos, calorías activas, calorías totales, pisos, frecuencia cardíaca, en reposo |
+| Distancia          | Distancia                                                                        |
+| Duración (entero)  | Minutos en zona activa, sueño: duración, profundo, REM, ligero, despierto        |
+| Etiqueta vacía     | Peso, frecuencia respiratoria                                                    |
+| Desconocido        | Grasa corporal, saturación de oxígeno (SpO2)                                     |
+| Duración (decimal) | Variabilidad de la frecuencia cardíaca                                           |
+
+«Desconocido» y las etiquetas vacías solo afectan a la visualización: Gladys no
+tiene etiqueta para un porcentaje ni para un contador decimal. Los valores se
+guardan igualmente. Una vez añadido el dispositivo, su página muestra los
+nombres de los sensores.
 
 ### Widgets del panel
 

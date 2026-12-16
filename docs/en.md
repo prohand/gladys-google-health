@@ -100,6 +100,25 @@ One **Google Health** device with these sensors:
 A sensor stays empty when your devices do not measure it. "Today" counters go
 back to zero at midnight in your time zone.
 
+#### The labels of the Discovery screen
+
+Before you add the device, the **Discovery** tab shows one label per sensor. A label is the **type** Gladys gives the sensor,
+not its name. Gladys has no health category yet, so each metric takes the
+closest type (the wording depends on the language of Gladys):
+
+| Label              | Sensors                                                                  |
+| ------------------ | ------------------------------------------------------------------------ |
+| Counter (integer)  | Steps, active calories, total calories, floors, heart rate, resting rate |
+| Distance           | Distance                                                                 |
+| Duration (integer) | Active zone minutes, sleep: duration, deep, REM, light, awake            |
+| Empty label        | Weight, respiratory rate                                                 |
+| Unknown            | Body fat, oxygen saturation (SpO2)                                       |
+| Duration (decimal) | Heart rate variability                                                   |
+
+"Unknown" and the empty labels are only a display matter: Gladys has no label
+for a percentage or for a decimal counter. The values are recorded all the
+same. Once the device is added, its page shows the sensor names.
+
 ### Dashboard widgets
 
 - **Health of the day**: steps against your goal, heart rate, last sleep,

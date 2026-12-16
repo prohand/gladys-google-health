@@ -10,6 +10,12 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Changed
+
+- Docs: what the labels of the **Discovery** screen mean ("Counter",
+  "Duration", "Unknown", empty) for each sensor; the sensor names follow the
+  **Language of the device** setting, not always English.
+
 ## [1.1.1] - 2026-12-15
 
 ### Changed

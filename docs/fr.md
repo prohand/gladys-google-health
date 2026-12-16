@@ -106,7 +106,28 @@ Un appareil **Google Health** avec ces capteurs :
 
 Un capteur reste vide si vos appareils ne le mesurent pas. Les compteurs « du
 jour » repartent de zéro à minuit dans votre fuseau horaire. Les noms des
-capteurs sont en anglais dans Gladys ; vous pouvez les renommer.
+capteurs suivent la **Langue de l'appareil** ; vous pouvez les renommer.
+
+#### Les étiquettes de l'écran Découverte
+
+Avant l'ajout de l'appareil, l'onglet **Découverte** affiche une étiquette par
+capteur. L'étiquette est le **type** que
+Gladys donne au capteur, pas son nom. Gladys n'a pas encore de catégorie santé :
+chaque mesure prend le type le plus proche :
+
+| Étiquette        | Capteurs                                                                          |
+| ---------------- | --------------------------------------------------------------------------------- |
+| Compteur entier  | Pas, calories actives, calories totales, étages, fréquence cardiaque, FC au repos |
+| Distance         | Distance                                                                          |
+| Durée (entier)   | Minutes en zone active, sommeil : durée, profond, paradoxal, léger, éveil         |
+| Étiquette vide   | Poids, fréquence respiratoire                                                     |
+| Inconnu          | Masse grasse, saturation en oxygène (SpO2)                                        |
+| Durée (décimale) | Variabilité de la fréquence cardiaque                                             |
+
+« Inconnu » et les étiquettes vides ne changent que l'affichage : Gladys n'a
+pas d'étiquette pour un pourcentage ni pour un compteur décimal. Les valeurs
+sont enregistrées quand même. Une fois l'appareil ajouté, sa page affiche les
+noms des capteurs.
 
 ### Widgets du tableau de bord
 
