@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-22
+
+- Maintenance release, no functional change.
+
 ## [1.1.2] - 2026-12-16
 
 ### Changed
@@ -72,7 +76,8 @@ the notes of the version's GitHub Release.
 - `SECURITY.md`, `CLAUDE.md`, and the CI, Release, build and GitHub Release
   workflows.
 
-[Unreleased]: https://github.com/prohand/gladys-google-health/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/prohand/gladys-google-health/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/prohand/gladys-google-health/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/prohand/gladys-google-health/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/prohand/gladys-google-health/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/prohand/gladys-google-health/compare/v1.0.1...v1.1.0
