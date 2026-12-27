@@ -5,6 +5,8 @@
 // in the user's time zone, not in the container's (which runs in UTC).
 // -----------------------------------------------------------------------------
 
+import { dateFormatter } from '../dateFormatter.js';
+
 /** Whether `timeZone` is an IANA name this runtime knows. */
 export function isValidTimeZone(timeZone) {
   if (typeof timeZone !== 'string' || timeZone === '') return false;
@@ -24,7 +26,7 @@ export function civilDay(instant, timeZone) {
   const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
   if (isValidTimeZone(timeZone)) options.timeZone = timeZone;
   // en-CA formats a date as YYYY-MM-DD.
-  return new Intl.DateTimeFormat('en-CA', options).format(instant);
+  return dateFormatter('en-CA', options).format(instant);
 }
 
 /** `YYYY-MM-DD` shifted by a number of days (negative goes back). */
