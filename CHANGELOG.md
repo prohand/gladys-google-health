@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-27
+
 ### Fixed
 
 - Memory growth: the date formatters are now reused instead of being created again for every date, which could fill the memory of the container over time.
@@ -80,7 +82,8 @@ the notes of the version's GitHub Release.
 - `SECURITY.md`, `CLAUDE.md`, and the CI, Release, build and GitHub Release
   workflows.
 
-[Unreleased]: https://github.com/prohand/gladys-google-health/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/prohand/gladys-google-health/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/prohand/gladys-google-health/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/prohand/gladys-google-health/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/prohand/gladys-google-health/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/prohand/gladys-google-health/compare/v1.1.0...v1.1.1
