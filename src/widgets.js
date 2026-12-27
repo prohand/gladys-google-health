@@ -17,6 +17,7 @@ import { createLogger, WIDGET_COLORS } from '@gladysassistant/integration-sdk';
 import { DAILY_METRIC_KEYS } from './google/dataTypes.js';
 import { formatDuration, isValidTimeZone } from './health/time.js';
 import { MESSAGES, syncReport } from './messages.js';
+import { dateFormatter } from './dateFormatter.js';
 
 const logger = createLogger({ name: 'widgets' });
 
@@ -98,7 +99,7 @@ function weight(kilograms, units) {
 function clockTime(iso, timeZone) {
   const options = { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
   if (isValidTimeZone(timeZone)) options.timeZone = timeZone;
-  return new Intl.DateTimeFormat('en-GB', options).format(new Date(iso));
+  return dateFormatter('en-GB', options).format(new Date(iso));
 }
 
 /** Every label of a metric with a suffix, e.g. "Steps (7 days)". */
